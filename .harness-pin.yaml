@@ -3,7 +3,7 @@ delivery_contract: sdd-delivery/v3
 
 agent_skills:
   repo: drivestream-lab/prayog-skills
-  ref: v3.0.0-rc.8
+  ref: v3.0.0-rc.9
   profile: python-backend
   skills:
     - ground-prd
@@ -14,11 +14,14 @@ agent_skills:
     - build-task
     - review-change
     - close-wave
+    - review-wave
     - sign-gate
     - check-stale
-    - eval-skill
     - review-learnings
     - setup-required-checks
+    - write-contract
+    - review-contract
+    - correct-course
     - commit-workspace
     - open-pr
     - sync-board

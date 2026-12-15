@@ -2,6 +2,9 @@ labels:
 - spec/approved
 - spec/revised
 - spec/stale
+- contract/approved
+- contract/revised
+- contract/stale
 - wave/approved
 - wave/revised
 - wave/stale
