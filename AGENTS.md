@@ -5,12 +5,16 @@
 
 Shared rules: **`.cursor/rules/*.mdc`** (git submodule, pinned at ****).
 
-Agent skills: **`prayog-skills/`** (git submodule at root, pinned at **v3.0.0-rc.8**) — `/ground-prd`, `/write-spec`, `/write-tests`, `/triage-item`, `/review-spec`, `/build-task`, `/review-change`, `/close-wave`, `/sign-gate`, `/check-stale`, `/eval-skill`, `/review-learnings`, `/setup-required-checks`, `/commit-workspace`, `/open-pr`, `/sync-board`.
+Agent skills: **`prayog-skills/`** (git submodule at root, pinned at **v3.0.0-rc.9**) — `/ground-prd`, `/write-spec`, `/write-tests`, `/triage-item`, `/review-spec`, `/build-task`, `/review-change`, `/close-wave`, `/review-wave`, `/sign-gate`, `/check-stale`, `/review-learnings`, `/setup-required-checks`, `/write-contract`, `/review-contract`, `/correct-course`, `/commit-workspace`, `/open-pr`, `/sync-board`.
 
 Runtimes: `.agents/skills/` (Cursor / PI / OpenCode) and `.claude/skills/` (Claude Code).
 Open the **repo root**. Re-run `launchpad apply-harness --repo tiffin-orders --apply` after clone.
 
-**Do not edit** `.cursor/rules/`. Skill changes go upstream in prayog-skills.
+**Do not edit** `.cursor/rules/`.
+**Do not edit** `prayog-skills/`, `.harness/` or `.cursor/rules/`: they are the harness launchpad sets up.
+A defect in it (a wrong check, two scripts that disagree, a wrong profile) is a stop, fixed through
+launchpad or upstream in prayog-skills; every check refuses `harness-modified` until it is restored. Only
+`launchpad apply-harness` changes it.
 Pin record: [`.harness-pin.yaml`](.harness-pin.yaml) (`profile: python-backend`).
 
 ### Delivery bootstrap

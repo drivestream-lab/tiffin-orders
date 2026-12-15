@@ -1,5 +1,7 @@
 # Claude Code
 
+@AGENTS.md
+
 This programme uses the same v3 pin as `AGENTS.md`. Cursor is not required.
 
 After `launchpad apply-harness --apply`, skills are at `.claude/skills/<name>/`.
