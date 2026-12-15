@@ -1,0 +1,57 @@
+integration:
+  role: integration
+  merge_method: merge-commit-only
+  allowed_merge_methods:
+  - merge
+  bypass: []
+  required_pull_request: true
+  dismiss_stale_reviews: true
+  block_force_push: true
+  block_deletion: true
+  require_up_to_date: true
+  enforcement: active
+  required_approvals: 0
+  require_code_owner_reviews: false
+  required_status_checks:
+  - policy-branch-name
+  - policy-merge-source
+  - policy-gate
+  - policy-review
+  - policy-audit
+feature:
+  role: feature
+  merge_method: merge-commit-only
+  allowed_merge_methods:
+  - merge
+  bypass: []
+  required_pull_request: true
+  dismiss_stale_reviews: true
+  block_force_push: true
+  block_deletion: false
+  require_up_to_date: false
+  enforcement: active
+  required_approvals: 0
+  require_code_owner_reviews: false
+  required_status_checks:
+  - policy-branch-name
+  - policy-merge-source
+  - policy-gate
+  - policy-review
+release:
+  role: release
+  merge_method: merge-commit-only
+  allowed_merge_methods:
+  - merge
+  bypass: []
+  required_pull_request: true
+  dismiss_stale_reviews: true
+  block_force_push: true
+  block_deletion: true
+  require_up_to_date: true
+  enforcement: active
+  required_approvals: 0
+  require_code_owner_reviews: false
+  required_status_checks:
+  - policy-merge-source
+  - policy-gate
+  - policy-audit

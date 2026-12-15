@@ -1,0 +1,5 @@
+{
+  "role": "service",
+  "delivery_contract": "sdd-delivery/v3",
+  "pin": "v3.0.0-rc.8"
+}

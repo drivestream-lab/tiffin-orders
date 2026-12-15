@@ -1,0 +1,24 @@
+profile: python-backend
+delivery_contract: sdd-delivery/v3
+
+agent_skills:
+  repo: drivestream-lab/prayog-skills
+  ref: v3.0.0-rc.8
+  profile: python-backend
+  skills:
+    - ground-prd
+    - write-spec
+    - write-tests
+    - triage-item
+    - review-spec
+    - build-task
+    - review-change
+    - close-wave
+    - sign-gate
+    - check-stale
+    - eval-skill
+    - review-learnings
+    - setup-required-checks
+    - commit-workspace
+    - open-pr
+    - sync-board

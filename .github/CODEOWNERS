@@ -1,0 +1,6 @@
+# Generated from REVIEWERS blocking entries.
+# Thresholds and advisory entries are Mandate-only; GitHub enforces blocking paths only.
+# Both files are read from the base branch (develop).
+
+docs/spec/ @drivestream-lab/platform-engineer
+.github/workflows/ @drivestream-lab/platform-engineer
