@@ -1,0 +1,330 @@
+{
+  "schema_version": 3,
+  "generated_by": "prayog-skills",
+  "contract": "sdd-delivery/v3",
+  "org": "drivestream-lab",
+  "repo": "tiffin-orders",
+  "repo_role": "service",
+  "task_gate": "verified",
+  "wave_signoff": "none",
+  "required_labels": {
+    "task": [
+      "task/verified"
+    ]
+  },
+  "removes_on_push": [
+    "task/verified"
+  ],
+  "hold_label": "hold",
+  "harness_paths": [
+    ".github/",
+    ".prayog/"
+  ],
+  "harness_kind": "harness",
+  "merge_commits": "count",
+  "merge_exempt_committers": [
+    "web-flow",
+    "noreply@github.com"
+  ],
+  "merge_exempt_requires": "github-signature",
+  "autonomy": {
+    "authorize": {
+      "*": "human",
+      "pm": "agent",
+      "spec": "human",
+      "build": "human",
+      "integrate": "human",
+      "ops": "human",
+      "forge": "human",
+      "solution": "human",
+      "contract": "human",
+      "plan": "human",
+      "ux": "human"
+    }
+  },
+  "deciders": {
+    "design-decider": "platform-engineer",
+    "housekeeping-decider": "platform-engineer",
+    "intent-decider": "platform-engineer",
+    "release-decider": "platform-engineer"
+  },
+  "gates": {
+    "spec": {
+      "from": "work",
+      "into": "integration",
+      "drops": [
+        "docs/grounding/{id}/report.md",
+        "docs/grounding/{id}/questions.md",
+        "docs/grounding/{id}/solution.md",
+        "docs/spec/{id}/questions.md",
+        "docs/spec/{id}/review.md",
+        "docs/spec/{id}/decisions.md"
+      ]
+    },
+    "task": {
+      "from": "task",
+      "into": "feature",
+      "drops": []
+    },
+    "integrate": {
+      "from": "integrate",
+      "into": "integration",
+      "drops": [
+        "docs/spec/{id}/test-cases.md",
+        "docs/spec/{id}/spec.md",
+        "docs/spec/{id}/manifest.yaml",
+        "docs/migration/{id}.md",
+        "docs/spec/{id}/tasks/{task}.md",
+        "docs/spec/{id}/reviews/{task}.md",
+        "docs/spec/{id}/closeout/W{wave}.md",
+        "docs/spec/{id}/closeout/reviews/W{wave}.md",
+        "docs/spec/{id}/closeout/questions/W{wave}.md"
+      ],
+      "contains": {
+        "branch": "feature",
+        "applies_to": "integrate",
+        "refuses": "feature-not-contained: {head} does not contain the tip of feature/{id} ({sha}) \u2014 merge feature/{id} into {head}, push, and re-run"
+      }
+    },
+    "release": {
+      "from": "integration",
+      "into": "release",
+      "drops": []
+    },
+    "rollout": {
+      "from": "integration",
+      "into": "release",
+      "drops": []
+    },
+    "closure": {
+      "from": "closure",
+      "into": "integration",
+      "drops": []
+    },
+    "harness": {
+      "from": "work",
+      "into": "integration",
+      "drops": []
+    },
+    "contract": {
+      "from": "contract_lane",
+      "into": "integration",
+      "drops": [
+        "docs/contracts/{id}/{contract}-review.md",
+        "docs/contracts/{id}/{contract}-questions.md",
+        "docs/contracts/{id}/{contract}-decisions.md"
+      ]
+    }
+  },
+  "kind_gates": {
+    "initiative": [
+      "prd",
+      "ux",
+      "solution",
+      "contract",
+      "spec",
+      "plan",
+      "task",
+      "wave",
+      "integrate",
+      "release",
+      "closure"
+    ],
+    "enhancement": [
+      "prd",
+      "ux",
+      "solution",
+      "contract",
+      "spec",
+      "plan",
+      "task",
+      "wave",
+      "integrate",
+      "release",
+      "closure"
+    ],
+    "bug": [
+      "prd",
+      "ux",
+      "solution",
+      "contract",
+      "spec",
+      "plan",
+      "task",
+      "wave",
+      "integrate",
+      "release",
+      "closure"
+    ],
+    "chore": [
+      "prd",
+      "ux",
+      "solution",
+      "contract",
+      "spec",
+      "plan",
+      "task",
+      "wave",
+      "integrate",
+      "release",
+      "closure"
+    ],
+    "harness": [
+      "harness"
+    ],
+    "incident-fix": [
+      "prd",
+      "ux",
+      "solution",
+      "contract",
+      "spec",
+      "plan",
+      "task",
+      "wave",
+      "integrate",
+      "release",
+      "closure"
+    ],
+    "rollout": [
+      "rollout"
+    ],
+    "data-migration": [
+      "prd",
+      "ux",
+      "solution",
+      "contract",
+      "spec",
+      "plan",
+      "task",
+      "wave",
+      "integrate",
+      "release",
+      "closure"
+    ],
+    "deprecation": [
+      "prd",
+      "ux",
+      "solution",
+      "contract",
+      "spec",
+      "plan",
+      "task",
+      "wave",
+      "integrate",
+      "release",
+      "closure"
+    ]
+  },
+  "kinds": [
+    "initiative",
+    "harness",
+    "enhancement",
+    "bug",
+    "incident-fix",
+    "chore",
+    "rollout",
+    "data-migration",
+    "deprecation"
+  ],
+  "kind_flows": {
+    "initiative": {
+      "flow": "feature",
+      "integrate_decider": "design-decider"
+    },
+    "harness": {
+      "flow": "none"
+    },
+    "enhancement": {
+      "flow": "feature",
+      "integrate_decider": "design-decider"
+    },
+    "bug": {
+      "flow": "feature",
+      "integrate_decider": "design-decider"
+    },
+    "incident-fix": {
+      "flow": "feature",
+      "integrate_decider": "design-decider"
+    },
+    "chore": {
+      "flow": "feature",
+      "integrate_decider": "design-decider"
+    },
+    "rollout": {
+      "flow": "none"
+    },
+    "data-migration": {
+      "flow": "feature",
+      "integrate_decider": "design-decider"
+    },
+    "deprecation": {
+      "flow": "feature",
+      "integrate_decider": "design-decider"
+    }
+  },
+  "item_id": "^[A-Za-z][A-Za-z0-9]*(?:-[A-Za-z0-9]+)+$",
+  "item_id_revision": "-{rrr}",
+  "item_ids": {
+    "initiative": "INIT-{prog}-{nnn}",
+    "enhancement": "ENH-{prog}-{nnn}",
+    "bug": "BUG-{repo}-{issue}",
+    "chore": "CHR-{repo}-{issue}",
+    "incident-fix": "INC-{repo}-{issue}",
+    "*": "{KIND}-{prog}-{nnn}"
+  },
+  "programme_code": "TIF",
+  "repo_codes": {
+    "tiffin-meta": "META",
+    "tiffin-design": "DSN",
+    "tiffin-orders": "ORD",
+    "tiffin-restaurants": "RES",
+    "tiffin-couriers": "COU",
+    "tiffin-common": "COM",
+    "tiffin-console": "CON",
+    "tiffin-customer-app": "APP"
+  },
+  "task_id": "TSK-W{wave}-{nn}",
+  "branches": {
+    "work": "{kind}/{id}",
+    "feature": "feature/{id}",
+    "task": "{kind}/{id}-{task}",
+    "closeout": "{kind}/{id}-W{wave}",
+    "integrate": "{kind}/{id}-integrate",
+    "lane": "{kind}/{id}-{lane}",
+    "contract_lane": "{kind}/{id}-contract-{contract}",
+    "closure": "{kind}/{id}-closure",
+    "integration": "develop",
+    "release": "main",
+    "match_order": [
+      "integrate",
+      "contract_lane",
+      "closure",
+      "feature",
+      "closeout",
+      "task",
+      "lane",
+      "work"
+    ],
+    "lanes": [
+      "solution",
+      "plan",
+      "ux"
+    ],
+    "contract_id": "CTR-\\d{2,}",
+    "accepts": {
+      "integration": [
+        "work",
+        "integrate",
+        "contract_lane",
+        "closure"
+      ],
+      "feature": [
+        "task",
+        "closeout"
+      ],
+      "release": [
+        "integration"
+      ]
+    }
+  }
+}
